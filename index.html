@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chandana HS — Portfolio</title>
+<meta name="description" content="Chandana HS — Computer Science Engineering student and aspiring software developer." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+/* ======= LIGHT LAVENDER THEME ======= */
+:root{
+  --bg:#1a1430;
+  --bg2:#211848;
+  --card:rgba(220,210,255,.07);
+  --border:rgba(200,185,255,.15);
+  --text:#ede9ff;
+  --muted:#a99ec7;
+  --accent:#9b7fe8;
+  --accent2:#6c4fc7;
+  --accent3:#cbb8ff;
+  --glow:rgba(155,127,232,.38);
+  --nav:rgba(26,20,48,.82);
+  --chip:rgba(155,127,232,.15);
+}
+html.light{
+  --bg:#f5f0ff;
+  --bg2:#ede5ff;
+  --card:rgba(255,255,255,.82);
+  --border:rgba(130,90,220,.13);
+  --text:#1e1040;
+  --muted:#6b5390;
+  --accent:#7c4fd4;
+  --accent2:#5a3ab5;
+  --accent3:#9b7fe8;
+  --glow:rgba(124,79,212,.22);
+  --nav:rgba(245,240,255,.9);
+  --chip:rgba(124,79,212,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .4s,color .4s}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+
+/* ---- background orbs ---- */
+.bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.5;animation:float 14s ease-in-out infinite}
+.orb1{width:560px;height:560px;background:#4b2a9e;top:-180px;left:-160px}
+.orb2{width:440px;height:440px;background:#2d1a6e;bottom:-130px;right:-130px;animation-delay:4s}
+.orb3{width:320px;height:320px;background:#7b5cd4;top:40%;right:10%;animation-delay:8s}
+.orb4{width:260px;height:260px;background:#3a2080;top:60%;left:5%;animation-delay:11s}
+html.light .orb{opacity:.18}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(35px,-35px)}}
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(180,160,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(180,160,255,.04) 1px,transparent 1px);
+  background-size:56px 56px}
+
+/* ---- nav ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:var(--nav);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:16px}
+.logo{font-family:'Poppins';font-weight:700;font-size:1.15rem;background:linear-gradient(135deg,#cbb8ff,#9b7fe8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:8px 13px;border-radius:10px;font-size:.88rem;color:var(--muted);transition:.25s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--card);border:1px solid var(--border)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;transition:.25s;outline:none}
+.icon-btn:hover{border-color:var(--accent3);transform:translateY(-2px)}
+.icon-btn svg{width:17px;height:17px}
+.hamburger{display:none}
+@media(max-width:960px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--nav);backdrop-filter:blur(20px);padding:14px 24px;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .hamburger{display:inline-flex}
+}
+
+/* ---- shared ---- */
+section{padding:96px 24px;max-width:1150px;margin:auto}
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-tag{display:inline-block;font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent3);font-weight:600;margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:620px;margin-left:auto;margin-right:auto}
+.glass{background:var(--card);border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:14px;font-family:'Poppins';font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 28px var(--glow)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px var(--glow)}
+.btn-ghost{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent3);transform:translateY(-3px)}
+.btn-danger{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);color:#f87171}
+.btn-sm{padding:8px 15px;font-size:.8rem;border-radius:10px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid rgba(155,127,232,.28);color:var(--accent3);padding:5px 13px;border-radius:999px;font-size:.78rem;font-weight:500}
+.toast{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;flex-direction:column;gap:10px}
+.toast>div{padding:13px 20px;border-radius:14px;font-size:.88rem;font-weight:500;animation:pop .3s;display:flex;gap:10px;align-items:center;border:1px solid var(--border)}
+.toast .ok{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.4);color:#4ade80}
+.toast .err{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:#f87171}
+@keyframes pop{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.empty-note{color:var(--muted);font-size:.85rem;font-style:italic}
+
+/* ---- hero ---- */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:center;gap:36px}}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.3rem);font-weight:800;line-height:1.05;margin:14px 0 6px;
+  background:linear-gradient(135deg,#fff 15%,#cbb8ff 55%,#9b7fe8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.light .hero h1{background:linear-gradient(135deg,#1e1040 15%,var(--accent) 55%,#6c4fc7);-webkit-background-clip:text;background-clip:text}
+.hero .role{font-size:1.1rem;color:var(--muted);font-weight:500}
+.hero .quote{color:var(--muted);margin:20px 0 30px;max-width:560px;line-height:1.75;border-left:3px solid var(--accent3);padding-left:16px}
+@media(max-width:900px){.hero .quote{margin:20px auto 30px}}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){.hero-btns{justify-content:center}}
+.hero-socials{display:flex;gap:12px;margin-top:30px}
+@media(max-width:900px){.hero-socials{justify-content:center}}
+.social-pill{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;background:var(--card);border:1px solid var(--border);transition:.3s;cursor:pointer}
+.social-pill:hover{border-color:var(--accent3);transform:translateY(-3px);box-shadow:0 8px 24px var(--glow)}
+.social-pill svg{width:19px;height:19px}
+.type-wrap{font-family:'Poppins';font-weight:600;font-size:1rem;color:var(--accent3);margin-top:8px;min-height:26px}
+.cursor{display:inline-block;width:2px;height:1.05em;background:var(--accent3);vertical-align:-2px;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* photo frame */
+.photo-wrap{position:relative;width:min(340px,78vw);aspect-ratio:1;margin:auto}
+.photo-ring{position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,#9b7fe8,#cbb8ff,#6c4fc7,#b39dff,#9b7fe8);animation:spin 7s linear infinite;filter:blur(7px);opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo-ring2{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#9b7fe8,#cbb8ff,#6c4fc7,#9b7fe8)}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center top;border:4px solid var(--bg);position:relative;background:var(--bg2)}
+.avatar-ph{width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2d1a6e,#4b2a9e);color:var(--accent3);font-family:'Poppins';font-weight:700;font-size:4.2rem}
+.hero-edit-photo{position:absolute;bottom:8px;right:8px;z-index:5}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:48px}
+.stat{padding:20px;text-align:center}
+.stat b{display:block;font-family:'Poppins';font-size:1.5rem;background:linear-gradient(135deg,#cbb8ff,#9b7fe8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{color:var(--muted);font-size:.82rem}
+
+/* ---- about ---- */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.about-text{padding:34px}
+.about-text h3{font-size:1.3rem;margin-bottom:16px}
+.about-text p{color:var(--muted);line-height:1.85}
+.info-cards{display:grid;gap:14px}
+.info-card{display:flex;gap:16px;padding:22px;align-items:flex-start}
+.info-ic{width:44px;height:44px;flex:none;border-radius:13px;background:var(--chip);border:1px solid rgba(155,127,232,.28);display:flex;align-items:center;justify-content:center;color:var(--accent3)}
+.info-ic svg{width:20px;height:20px}
+.info-card b{display:block;font-family:'Poppins';font-size:.95rem;margin-bottom:3px}
+.info-card span{color:var(--muted);font-size:.86rem;line-height:1.5}
+
+/* ---- skills ---- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.skill-card{padding:26px;transition:.3s}
+.skill-card:hover{transform:translateY(-6px);border-color:rgba(155,127,232,.5);box-shadow:0 14px 40px var(--glow)}
+.skill-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.skill-ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--chip),rgba(155,127,232,.08));border:1px solid rgba(155,127,232,.28);display:flex;align-items:center;justify-content:center;color:var(--accent3);font-family:'Poppins';font-weight:700;font-size:1.1rem}
+.skill-top h4{font-size:1rem}
+.skill-top span{color:var(--muted);font-size:.8rem}
+.skill-card p{color:var(--muted);font-size:.86rem;line-height:1.6}
+
+/* ---- projects ---- */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.proj-card{overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 16px 44px var(--glow)}
+.proj-img{aspect-ratio:16/9;background:linear-gradient(135deg,#211848,#2d1a6e);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.proj-img img{width:100%;height:100%;object-fit:cover}
+.proj-img .ph{color:var(--accent3);opacity:.7;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem}
+.proj-img .ph svg{width:34px;height:34px}
+.proj-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj-body h3{font-size:1.15rem}
+.proj-body p{color:var(--muted);font-size:.88rem;line-height:1.65;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.proj-actions{display:flex;gap:9px;flex-wrap:wrap}
+.proj-admin{display:flex;gap:8px;margin-top:6px}
+
+/* ---- certs ---- */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.cert-card{padding:26px;display:flex;flex-direction:column;gap:14px;transition:.3s}
+.cert-card:hover{transform:translateY(-5px);border-color:rgba(155,127,232,.5)}
+.cert-badge{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff}
+.cert-badge svg{width:24px;height:24px}
+.cert-card h3{font-size:1.05rem}
+.cert-card .sub{color:var(--muted);font-size:.85rem}
+.cert-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+
+/* ---- timeline ---- */
+.timeline{position:relative;max-width:720px;margin:auto;padding-left:36px}
+.timeline::before{content:'';position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent3))}
+.tl-item{position:relative;padding:0 0 38px 24px}
+.tl-dot{position:absolute;left:-31px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--chip),0 0 18px var(--glow)}
+.tl-card{padding:26px}
+.tl-card .yr{font-size:.78rem;color:var(--accent3);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.tl-card h3{margin:7px 0 4px;font-size:1.15rem}
+.tl-card .deg{color:var(--muted);font-size:.9rem}
+.tl-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+/* ---- contact ---- */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.contact-cards{display:grid;gap:14px;align-content:start}
+.contact-card{display:flex;gap:16px;padding:20px;align-items:center;transition:.3s;cursor:pointer}
+.contact-card:hover{transform:translateX(6px);border-color:rgba(155,127,232,.5)}
+.contact-form{padding:30px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.field label{font-size:.82rem;color:var(--muted);font-weight:500}
+.field input,.field textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:12px 15px;color:var(--text);font-family:'Inter';font-size:.9rem;outline:none;transition:.25s;width:100%}
+html.light .field input,html.light .field textarea{background:rgba(255,255,255,.7)}
+.field input:focus,.field textarea:focus{border-color:var(--accent3);box-shadow:0 0 0 3px var(--glow)}
+.field textarea{min-height:120px;resize:vertical}
+.form-err{color:#f87171;font-size:.78rem;min-height:16px}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--border);padding:34px 24px;text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
+footer b{color:var(--accent3)}
+
+/* ---- modals ---- */
+.modal-bg{position:fixed;inset:0;background:rgba(10,6,28,.8);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;animation:pop .25s}
+.modal{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:30px}
+.modal h3{font-size:1.25rem;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+.modal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.modal-tabs button{padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Poppins';font-size:.8rem;font-weight:500;cursor:pointer;transition:.25s}
+.modal-tabs button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.drop-zone{border:2px dashed rgba(155,127,232,.4);border-radius:16px;padding:34px;text-align:center;color:var(--muted);cursor:pointer;transition:.25s;font-size:.88rem}
+.drop-zone:hover,.drop-zone.drag{background:var(--chip);border-color:var(--accent3)}
+.drop-zone svg{width:28px;height:28px;color:var(--accent3);margin-bottom:8px}
+.admin-note{font-size:.78rem;color:var(--muted);background:var(--chip);border:1px solid rgba(155,127,232,.25);border-radius:12px;padding:12px 14px;margin-bottom:18px;line-height:1.6}
+.crop-box{width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;position:relative;background:#000;cursor:grab;touch-action:none;border:1px solid var(--border)}
+.crop-box img{position:absolute;top:50%;left:50%;transform-origin:center;user-select:none;-webkit-user-drag:none;max-width:none}
+.crop-controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+.crop-controls input[type=range]{flex:1}
+.crop-guide{position:absolute;inset:12%;border:1.5px dashed rgba(255,255,255,.65);border-radius:50%;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+</div>
+<div class="grid-overlay"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ======== NAV ======== -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">&lt; Chandana.HS /&gt;</div>
+    <div class="nav-links" id="navLinks">
+      <a data-go="home" class="active">Home</a>
+      <a data-go="about">About</a>
+      <a data-go="skills">Skills</a>
+      <a data-go="projects">Projects</a>
+      <a data-go="certs">Certifications</a>
+      <a data-go="education">Education</a>
+      <a data-go="contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" title="Toggle theme"><i data-lucide="moon"></i></button>
+      <button class="icon-btn" id="adminBtn" title="Profile settings"><i data-lucide="settings"></i></button>
+      <button class="icon-btn hamburger" id="hambBtn" title="Menu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ======== HERO ======== -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <span class="chip"><i data-lucide="sparkles" style="width:14px;height:14px"></i> Open to internships &amp; hackathons</span>
+      <h1>Hello, I'm<br>CHANDANA HS</h1>
+      <div class="role">Computer Science Engineering Student</div>
+      <div class="type-wrap"><span id="typeText"></span><span class="cursor"></span></div>
+      <p class="quote">"Passionate about technology, programming and building innovative solutions that solve real-world problems."</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" data-go="projects"><i data-lucide="layout-grid"></i> View My Projects</button>
+        <button class="btn btn-ghost" id="resumeBtn"><i data-lucide="download"></i> Download Resume</button>
+        <button class="btn btn-ghost" data-go="contact"><i data-lucide="mail"></i> Contact Me</button>
+      </div>
+      <div class="hero-socials">
+        <a class="social-pill" id="ghLink" target="_blank" rel="noopener" title="GitHub"><i data-lucide="github"></i></a>
+        <a class="social-pill" id="liLink" target="_blank" rel="noopener" title="LinkedIn"><i data-lucide="linkedin"></i></a>
+        <a class="social-pill" id="mailLink" title="Email"><i data-lucide="mail"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="photo-wrap">
+        <div class="photo-ring"></div>
+        <div class="photo-ring2"></div>
+        <div id="avatarBox"></div>
+        <button class="icon-btn hero-edit-photo" id="editPhotoBtn" title="Change photo" style="display:none"><i data-lucide="camera"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat glass"><b>8.57</b><span>CGPA / 10</span></div>
+    <div class="stat glass"><b>2nd</b><span>Year B.Tech CSE</span></div>
+    <div class="stat glass"><b id="statProj">2</b><span>Projects Built</span></div>
+    <div class="stat glass"><b id="statCert">2</b><span>Certifications</span></div>
+  </div>
+</section>
+
+<!-- ======== ABOUT ======== -->
+<section id="about">
+  <div class="sec-head reveal">
+    <span class="sec-tag">About Me</span>
+    <h2>Get To Know Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text glass reveal" id="aboutTextBox"></div>
+    <div class="info-cards reveal">
+      <div class="info-card glass"><div class="info-ic"><i data-lucide="graduation-cap"></i></div><div><b>Education</b><span>B.Tech in Computer Science Engineering</span></div></div>
+      <div class="info-card glass"><div class="info-ic"><i data-lucide="school"></i></div><div><b>College</b><span>PES Institute of Technology and Management, Shivamogga</span></div></div>
+      <div class="info-card glass"><div class="info-ic"><i data-lucide="award"></i></div><div><b>University</b><span>Visvesvaraya Technological University (VTU)</span></div></div>
+      <div class="info-card glass"><div class="info-ic"><i data-lucide="gauge"></i></div><div><b>CGPA</b><span>8.57 / 10 — Second Year</span></div></div>
+      <div class="info-card glass"><div class="info-ic"><i data-lucide="map-pin"></i></div><div><b>Location</b><span>Shivamogga, Karnataka, India</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SKILLS ======== -->
+<section id="skills">
+  <div class="sec-head reveal">
+    <span class="sec-tag">Technical Skills</span>
+    <h2>My Toolkit</h2>
+    <p>Fundamentals I'm strengthening through coursework and hands-on projects.</p>
+  </div>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<!-- ======== PROJECTS ======== -->
+<section id="projects">
+  <div class="sec-head reveal">
+    <span class="sec-tag">Portfolio</span>
+    <h2>Featured Projects</h2>
+    <p>Things I've designed, built and learned from.</p>
+  </div>
+  <div class="proj-grid" id="projGrid"></div>
+</section>
+
+<!-- ======== CERTIFICATIONS ======== -->
+<section id="certs">
+  <div class="sec-head reveal">
+    <span class="sec-tag">Credentials</span>
+    <h2>Certifications</h2>
+    <p>Recognized learning programs I have completed.</p>
+  </div>
+  <div class="cert-grid" id="certGrid"></div>
+</section>
+
+<!-- ======== EDUCATION ======== -->
+<section id="education">
+  <div class="sec-head reveal">
+    <span class="sec-tag">Academic Journey</span>
+    <h2>Education</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card glass">
+        <div class="yr">2024 — Present</div>
+        <h3>PES Institute of Technology and Management, Shivamogga</h3>
+        <div class="deg">B.Tech — Computer Science Engineering</div>
+        <div style="color:var(--muted);font-size:.86rem;margin-top:6px">Affiliated to Visvesvaraya Technological University (VTU)</div>
+        <div class="tl-meta">
+          <span class="chip"><i data-lucide="gauge" style="width:13px;height:13px"></i> CGPA 8.57 / 10</span>
+          <span class="chip"><i data-lucide="layers" style="width:13px;height:13px"></i> Second Year</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CONTACT ======== -->
+<section id="contact">
+  <div class="sec-head reveal">
+    <span class="sec-tag">Get In Touch</span>
+    <h2>Contact Me</h2>
+    <p>Have an opportunity, project idea or question? My inbox is always open.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-cards reveal">
+      <a class="contact-card glass" id="cEmail"><div class="info-ic"><i data-lucide="mail"></i></div><div><b style="font-family:Poppins;display:block;font-size:.95rem">Email</b><span id="cEmailTxt" style="color:var(--muted);font-size:.86rem"></span></div></a>
+      <a class="contact-card glass" id="cPhone"><div class="info-ic"><i data-lucide="phone"></i></div><div><b style="font-family:Poppins;display:block;font-size:.95rem">Phone</b><span id="cPhoneTxt" style="color:var(--muted);font-size:.86rem"></span></div></a>
+      <a class="contact-card glass" id="cLinkedIn" target="_blank" rel="noopener"><div class="info-ic"><i data-lucide="linkedin"></i></div><div><b style="font-family:Poppins;display:block;font-size:.95rem">LinkedIn</b><span id="cLiTxt" style="color:var(--muted);font-size:.86rem"></span></div></a>
+      <a class="contact-card glass" id="cGithub" target="_blank" rel="noopener"><div class="info-ic"><i data-lucide="github"></i></div><div><b style="font-family:Poppins;display:block;font-size:.95rem">GitHub</b><span id="cGhTxt" style="color:var(--muted);font-size:.86rem"></span></div></a>
+    </div>
+    <form class="contact-form glass reveal" id="contactForm" novalidate>
+      <h3 style="font-size:1.1rem;margin-bottom:18px;font-family:Poppins">Send Me a Message</h3>
+      <div class="field"><label>Your Name</label><input id="fName" placeholder="John Doe" /></div>
+      <div class="field"><label>Your Email</label><input id="fEmail" type="email" placeholder="john@example.com" /></div>
+      <div class="field"><label>Subject</label><input id="fSubj" placeholder="Internship opportunity" /></div>
+      <div class="field"><label>Message</label><textarea id="fMsg" placeholder="Hi Chandana, ..."></textarea></div>
+      <div class="form-err" id="formErr"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><i data-lucide="send"></i> Send via Email</button>
+      <p style="color:var(--muted);font-size:.75rem;margin-top:12px">Opens your email app pre-filled — sends directly to Chandana's inbox.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built with <b>&lt; /&gt;</b> by <b>Chandana HS</b> · <span id="year"></span></p>
+</footer>
+
+<div id="modalRoot"></div>
+
+<script>
+/* ================================================================
+   CHANDANA HS — Portfolio JS
+   IndexedDB for persistent storage of photo, resume, state.
+   ================================================================ */
+
+/* --- IndexedDB helpers --- */
+const DB='chandana_port',STORE='kv';
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);
+  r.onupgradeneeded=()=>r.result.createObjectStore(STORE);
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function dbSet(k,v){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
+async function dbGet(k){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction(STORE,'readonly');const q=t.objectStore(STORE).get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
+async function dbDel(k){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction(STORE,'readwrite');t.objectStore(STORE).delete(k);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
+
+/* --- default state --- */
+const DEFAULTS={
+  profile:{name:'Chandana HS',role:'Computer Science Engineering Student',
+    email:'chandanahs277@gmail.com',phone:'7975062717',
+    github:'https://github.com/Chandana79750',
+    linkedin:'https://www.linkedin.com/in/chandana-hs-719325389'},
+  about:`I'm a second-year Computer Science Engineering student at PES Institute of Technology and Management, Shivamogga (VTU), with a strong interest in programming, software development and artificial intelligence. I enjoy learning how systems work, writing clean code, and applying what I learn through practical technology projects — from embedded security concepts to machine learning applications. I'm actively looking for opportunities to grow through internships, hackathons and collaborative projects.`,
+  skills:[
+    {name:'C',sub:'Programming Language',desc:'My first language — building strong logic, pointers and problem-solving fundamentals.'},
+    {name:'Python',sub:'Programming Language',desc:'Used for scripting, problem solving and exploring data science and ML concepts.'},
+    {name:'Java',sub:'Programming Language',desc:'Object-oriented programming, applied through coursework and mini projects.'},
+    {name:'Data Structures',sub:'Core Concepts',desc:'Arrays, linked lists, stacks, queues, trees and graphs — the backbone of efficient code.'},
+  ],
+  projects:[
+    {id:'p1',title:'Laser Security Alarm for Crop Protection',
+      desc:'A laser-based security alarm concept designed to detect intrusion and support crop protection.',
+      tags:['Laser Module','Alarm System','Circuit Design'],github:'',imgId:null},
+    {id:'p2',title:'Renewable Energy Forecasting System',
+      desc:'A project focused on forecasting renewable energy generation using machine learning and relevant data.',
+      tags:['Python','Machine Learning','Data Analytics'],github:'',imgId:null},
+  ],
+  certs:[
+    {id:'c1',title:'Python for Data Science',org:'NPTEL — IIT Madras',date:'JUL-AUG 2026',detail:'Score: 45% · 4 week course · 2 credits · Roll No: NPTEL26CS107S268300139',fileId:null,file:'nptelhs.jpeg'},
+    {id:'c2',title:'Java Programming Fundamentals',org:'Infosys Springboard',date:'November 26, 2026',detail:'Course Completion Certificate · Infosys Springboard · Issued by Infosys Limited',fileId:null,file:'infosyshs.jpeg'},
+  ],
+};
+
+/* --- The default photo is the one Chandana uploaded, stored as a data URL --- */
+/* We store a flag so on first load we auto-set the photo from the bundled src */
+const BUNDLED_PHOTO_KEY = 'bundled_photo_v1';
+const BUNDLED_PHOTO_SRC = 'photo.jpg'; /* relative path — loaded at runtime */
+
+let state=JSON.parse(JSON.stringify(DEFAULTS));
+let authed=false;
+const ADMIN_PASS_KEY='adminPassHash2';
+const DEFAULT_PASS='admin123';
+
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+
+async function init(){
+  const saved=await dbGet('state');
+  if(saved) state=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),JSON.parse(saved));
+  for(const k of['projects','certs','skills']){if(!Array.isArray(state[k]))state[k]=JSON.parse(JSON.stringify(DEFAULTS[k]));}
+  /* backfill static file paths for certs saved before they were added */
+  for(const c of state.certs){const d=DEFAULTS.certs.find(x=>x.id===c.id);if(d&&!c.file)c.file=d.file;}
+  /* auto-load bundled photo on first visit */
+  if(!state.photoId){
+    try{
+      const resp=await fetch(BUNDLED_PHOTO_SRC);
+      if(resp.ok){
+        const blob=await resp.blob();
+        state.photoId=await storeBlob(blob);
+        await save();
+      }
+    }catch(e){}
+  }
+  renderAll();
+}
+
+async function save(){await dbSet('state',JSON.stringify(state));}
+
+/* --- helpers --- */
+const $=q=>document.querySelector(q);
+function toast(msg,ok=true){
+  const d=document.createElement('div');d.className=ok?'ok':'err';
+  d.innerHTML=(ok?'<i data-lucide="check-circle-2"></i>':'<i data-lucide="alert-circle"></i>')+`<span>${msg}</span>`;
+  $('#toast').appendChild(d);lucide.createIcons();
+  setTimeout(()=>{d.style.opacity='0';d.style.transition='.4s';setTimeout(()=>d.remove(),400);},3200);}
+async function blobUrl(id){const b=await dbGet(id);return b?URL.createObjectURL(b):null;}
+async function storeBlob(file){const id='f_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);await dbSet(id,file);return id;}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function icons(){lucide.createIcons();}
+
+/* --- theme --- */
+const themeBtn=$('#themeBtn');
+function applyTheme(t){
+  document.documentElement.classList.toggle('light',t==='light');
+  themeBtn.innerHTML=`<i data-lucide="${t==='light'?'sun':'moon'}"></i>`;
+  icons();localStorage.setItem('theme',t);}
+themeBtn.onclick=()=>applyTheme(document.documentElement.classList.contains('light')?'dark':'light');
+applyTheme(localStorage.getItem('theme')||'dark');
+
+/* --- nav --- */
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>{
+  const id=el.dataset.go;const t=document.getElementById(id);
+  if(t)t.scrollIntoView({behavior:'smooth'});
+  $('#navLinks').classList.remove('open');}));
+$('#hambBtn').onclick=()=>$('#navLinks').classList.toggle('open');
+window.addEventListener('scroll',()=>{
+  const secs=['home','about','skills','projects','certs','education','contact'];
+  let cur='home';
+  for(const s of secs){const el=document.getElementById(s);if(el&&el.getBoundingClientRect().top<200)cur=s;}
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.go===cur));});
+
+/* --- typing animation --- */
+const phrases=['C · Python · Java','Data Structures enthusiast','Aspiring Software Developer','AI & ML learner','Problem solver'];
+let pi=0,ci=0,del=false;
+(function type(){
+  const p=phrases[pi];$('#typeText').textContent=p.slice(0,ci);
+  if(!del&&ci<p.length)ci++;
+  else if(!del&&ci===p.length){del=true;setTimeout(type,1800);return;}
+  else if(del&&ci>0)ci--;
+  else{del=false;pi=(pi+1)%phrases.length;}
+  setTimeout(type,del?35:75);})();
+
+/* --- scroll reveal --- */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:.12});
+function observeReveals(){document.querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));}
+
+/* =========== RENDER =========== */
+function renderAll(){renderHero();renderAbout();renderSkills();renderProjects();renderCerts();renderContact();renderAvatar();icons();observeReveals();}
+
+function renderHero(){
+  const p=state.profile;
+  $('#ghLink').href=p.github;$('#liLink').href=p.linkedin;$('#mailLink').href='mailto:'+p.email;
+  $('#statProj').textContent=state.projects.length;$('#statCert').textContent=state.certs.length;
+  $('#editPhotoBtn').style.display=authed?'inline-flex':'none';}
+
+async function renderAvatar(){
+  const box=$('#avatarBox');
+  const pic=state.photoId?await blobUrl(state.photoId):null;
+  box.innerHTML=pic
+    ?`<img class="avatar" src="${pic}" alt="Chandana HS">`
+    :`<div class="avatar-ph" style="background:linear-gradient(135deg,#2d1a6e,#4b2a9e)">CH</div>`;
+  $('#resumeBtn').innerHTML=state.resumeId
+    ?'<i data-lucide="download"></i> Download Resume'
+    :'<i data-lucide="file-plus-2"></i> Add Resume';
+  icons();}
+
+function renderAbout(){$('#aboutTextBox').innerHTML=`<h3>About Me</h3><p>${esc(state.about).replace(/\n/g,'<br>')}</p>`;}
+
+function renderSkills(){
+  $('#skillsGrid').innerHTML=state.skills.map(s=>`
+    <div class="skill-card glass reveal">
+      <div class="skill-top">
+        <div class="skill-ic">${esc((s.name[0]||'?').toUpperCase())}</div>
+        <div><h4>${esc(s.name)}</h4><span>${esc(s.sub)}</span></div>
+      </div>
+      <p>${esc(s.desc)}</p>
+    </div>`).join('');}
+
+async function renderProjects(){
+  const g=$('#projGrid');g.innerHTML='';
+  for(const p of state.projects){
+    const url=p.imgId?await blobUrl(p.imgId):null;
+    const card=document.createElement('div');card.className='proj-card glass reveal';
+    card.innerHTML=`
+      <div class="proj-img">${url?`<img src="${url}" alt="${esc(p.title)}">`:`<div class="ph"><i data-lucide="image"></i>Project image</div>`}</div>
+      <div class="proj-body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="tags">${(p.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+        <div class="proj-actions">
+          <button class="btn btn-primary btn-sm" data-details="${p.id}"><i data-lucide="eye"></i> View Details</button>
+          ${p.github?`<a class="btn btn-ghost btn-sm" href="${esc(p.github)}" target="_blank" rel="noopener"><i data-lucide="github"></i> GitHub</a>`
+            :`<span class="btn btn-ghost btn-sm" style="opacity:.45;cursor:default"><i data-lucide="github"></i> GitHub</span>`}
+        </div>
+        ${authed?`<div class="proj-admin">
+          <button class="btn btn-ghost btn-sm" data-editproj="${p.id}"><i data-lucide="pencil"></i> Edit</button>
+          <button class="btn btn-danger btn-sm" data-delproj="${p.id}"><i data-lucide="trash-2"></i></button></div>`:''}
+      </div>`;
+    g.appendChild(card);}
+  g.querySelectorAll('[data-details]').forEach(b=>b.onclick=()=>showProjectModal(b.dataset.details));
+  g.querySelectorAll('[data-editproj]').forEach(b=>b.onclick=()=>showProjectEditor(b.dataset.editproj));
+  g.querySelectorAll('[data-delproj]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('Delete this project?'))return;
+    const p=state.projects.find(x=>x.id===b.dataset.delproj);
+    if(p?.imgId)await dbDel(p.imgId);
+    state.projects=state.projects.filter(x=>x.id!==p.id);
+    await save();renderAll();toast('Project deleted');});
+  if(authed){
+    const add=document.createElement('div');
+    add.className='glass reveal';
+    add.style.cssText='display:flex;align-items:center;justify-content:center;min-height:200px;cursor:pointer;border-style:dashed';
+    add.innerHTML='<button class="btn btn-ghost"><i data-lucide="plus"></i> Add Project</button>';
+    add.onclick=()=>showProjectEditor(null);g.appendChild(add);}
+  icons();observeReveals();}
+
+async function renderCerts(){
+  const g=$('#certGrid');g.innerHTML='';
+  for(const c of state.certs){
+    const card=document.createElement('div');card.className='cert-card glass reveal';
+    const hasFile=!!(c.fileId||c.file);
+    card.innerHTML=`
+      <div class="cert-badge"><i data-lucide="badge-check"></i></div>
+      <h3>${esc(c.title)}</h3>
+      <div class="sub">${esc(c.org)}</div>
+      <div class="cert-actions">
+        ${hasFile?`<a class="btn btn-primary btn-sm" id="view_${c.id}" href="${c.file?esc(c.file):'#'}" target="_blank" rel="noopener"><i data-lucide="eye"></i> View Certificate</a>
+          <a class="btn btn-ghost btn-sm" id="dl_${c.id}" href="${c.file?esc(c.file):'#'}" download><i data-lucide="download"></i> Download</a>`
+          :'<span class="empty-note">Upload certificate in Settings</span>'}
+        ${authed?`<button class="btn btn-ghost btn-sm" data-editcert="${c.id}"><i data-lucide="pencil"></i></button>
+          <button class="btn btn-danger btn-sm" data-delcert="${c.id}"><i data-lucide="trash-2"></i></button>`:''}
+      </div>`;
+    g.appendChild(card);
+    if(c.fileId){const url=await blobUrl(c.fileId);
+      card.querySelector(`#view_${c.id}`).href=url;
+      const dl=card.querySelector(`#dl_${c.id}`);dl.href=url;dl.download=c.title.replace(/\s+/g,'_');}}
+  g.querySelectorAll('[data-editcert]').forEach(b=>b.onclick=()=>showCertEditor(b.dataset.editcert));
+  g.querySelectorAll('[data-delcert]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('Delete?'))return;
+    const c=state.certs.find(x=>x.id===b.dataset.delcert);
+    if(c?.fileId)await dbDel(c.fileId);
+    state.certs=state.certs.filter(x=>x.id!==c.id);
+    await save();renderAll();toast('Certification deleted');});
+  if(authed){
+    const add=document.createElement('div');
+    add.className='glass reveal';
+    add.style.cssText='display:flex;align-items:center;justify-content:center;min-height:180px;cursor:pointer;border-style:dashed';
+    add.innerHTML='<button class="btn btn-ghost"><i data-lucide="plus"></i> Add Certification</button>';
+    add.onclick=()=>showCertEditor(null);g.appendChild(add);}
+  icons();observeReveals();}
+
+function renderContact(){
+  const p=state.profile;
+  $('#cEmail').href='mailto:'+p.email;$('#cEmailTxt').textContent=p.email;
+  $('#cPhone').href='tel:+91'+p.phone.replace(/\D/g,'');$('#cPhoneTxt').textContent='+91 '+p.phone;
+  $('#cLinkedIn').href=p.linkedin;$('#cLiTxt').textContent=p.linkedin.replace('https://www.','').replace('https://','');
+  $('#cGithub').href=p.github;$('#cGhTxt').textContent=p.github.replace('https://','');}
+
+/* =========== MODALS =========== */
+function closeModal(){$('#modalRoot').innerHTML='';}
+function modal(html){$('#modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal glass">${html}</div></div>`;icons();}
+
+function showProjectModal(id){
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  modal(`<h3>${esc(p.title)}</h3>
+    <p style="color:var(--muted);line-height:1.8;margin-bottom:14px">${esc(p.desc)}</p>
+    <div class="tags" style="margin-bottom:16px">${(p.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      ${p.github?`<a class="btn btn-primary" href="${esc(p.github)}" target="_blank"><i data-lucide="github"></i> GitHub</a>`:''}
+      <button class="btn btn-ghost" onclick="closeModal()"><i data-lucide="x"></i> Close</button></div>`);}
+
+function showProjectEditor(id){
+  const p=id?state.projects.find(x=>x.id===id):{id:'p'+Date.now(),title:'',desc:'',tags:[],github:'',imgId:null};
+  modal(`<h3>${id?'Edit':'New'} Project <button class="icon-btn" onclick="closeModal()"><i data-lucide="x"></i></button></h3>
+    <div class="field"><label>Title</label><input id="ePTitle" value="${esc(p.title)}"></div>
+    <div class="field"><label>Description</label><textarea id="ePDesc">${esc(p.desc)}</textarea></div>
+    <div class="field"><label>Tags (comma separated)</label><input id="ePTags" value="${esc((p.tags||[]).join(', '))}"></div>
+    <div class="field"><label>GitHub link</label><input id="ePGh" value="${esc(p.github)}" placeholder="https://github.com/..."></div>
+    <div class="field"><label>Project image (optional)</label><input type="file" id="ePImg" accept="image/*"></div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-primary" id="ePSave"><i data-lucide="save"></i> Save</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button></div>`);
+  $('#ePSave').onclick=async()=>{
+    const t=$('#ePTitle').value.trim();if(!t){toast('Title required',false);return;}
+    p.title=t;p.desc=$('#ePDesc').value.trim();p.github=$('#ePGh').value.trim();
+    p.tags=$('#ePTags').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const img=$('#ePImg').files[0];
+    if(img){if(img.size>4*1024*1024){toast('Image must be <4MB',false);return;}
+      if(p.imgId)await dbDel(p.imgId);p.imgId=await storeBlob(img);}
+    if(!state.projects.find(x=>x.id===p.id))state.projects.push(p);
+    await save();closeModal();renderAll();toast('Project saved');};}
+
+function showCertEditor(id){
+  const c=id?state.certs.find(x=>x.id===id):{id:'c'+Date.now(),title:'',org:'',fileId:null};
+  modal(`<h3>${id?'Edit':'New'} Certification <button class="icon-btn" onclick="closeModal()"><i data-lucide="x"></i></button></h3>
+    <div class="field"><label>Title</label><input id="eCTitle" value="${esc(c.title)}"></div>
+    <div class="field"><label>Organization</label><input id="eCOrg" value="${esc(c.org)}"></div>
+    <div class="field"><label>Certificate file (image or PDF)</label><input type="file" id="eCFile" accept="image/*,application/pdf"></div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-primary" id="eCSave"><i data-lucide="save"></i> Save</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button></div>`);
+  $('#eCSave').onclick=async()=>{
+    const t=$('#eCTitle').value.trim();if(!t){toast('Title required',false);return;}
+    c.title=t;c.org=$('#eCOrg').value.trim();
+    const f=$('#eCFile').files[0];
+    if(f){if(f.size>10*1024*1024){toast('File must be <10MB',false);return;}
+      if(c.fileId)await dbDel(c.fileId);c.fileId=await storeBlob(f);}
+    if(!state.certs.find(x=>x.id===c.id))state.certs.push(c);
+    await save();closeModal();renderAll();toast('Certification saved');};}
+
+/* --- resume --- */
+$('#resumeBtn').onclick=async()=>{
+  if(!state.resumeId){toast('No resume yet — open Settings to upload',false);openSettings('resume');return;}
+  const url=await blobUrl(state.resumeId);
+  const a=document.createElement('a');a.href=url;a.download='Chandana_HS_Resume.pdf';a.click();toast('Download started');};
+
+/* --- contact form --- */
+$('#contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#fName').value.trim(),em=$('#fEmail').value.trim(),s=$('#fSubj').value.trim(),m=$('#fMsg').value.trim();
+  const err=$('#formErr');
+  if(!n||!em||!s||!m){err.textContent='Please fill in all fields.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Please enter a valid email.';return;}
+  err.textContent='';
+  const body=`Hi Chandana,%0A%0A${encodeURIComponent(m)}%0A%0A— ${encodeURIComponent(n)} (${encodeURIComponent(em)})`;
+  window.location.href=`mailto:${state.profile.email}?subject=${encodeURIComponent(s)}&body=${body}`;
+  toast('Opening your email app…');});
+
+/* =========== ADMIN =========== */
+$('#adminBtn').onclick=()=>authed?openSettings():showLogin();
+$('#editPhotoBtn').onclick=()=>openSettings('photo');
+
+function showLogin(){
+  modal(`<h3>Owner Login <button class="icon-btn" onclick="closeModal()"><i data-lucide="x"></i></button></h3>
+    <p style="color:var(--muted);font-size:.86rem;margin-bottom:18px">Enter your admin password to edit the portfolio.</p>
+    <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"></div>
+    <button class="btn btn-primary" id="doLogin" style="width:100%;justify-content:center"><i data-lucide="lock"></i> Log In</button>
+    <p style="color:var(--muted);font-size:.74rem;margin-top:14px">Default password: <b>admin123</b> — change it after first login.</p>`);
+  const go=async()=>{
+    const h=await sha($('#loginPass').value);
+    const stored=await dbGet(ADMIN_PASS_KEY)||await sha(DEFAULT_PASS);
+    if(h===stored){authed=true;closeModal();renderAll();openSettings();toast('Welcome, Chandana ✦');}
+    else toast('Incorrect password',false);};
+  $('#doLogin').onclick=go;
+  $('#loginPass').onkeydown=e=>e.key==='Enter'&&go();}
+
+function openSettings(tab='about'){
+  const tabs=[['about','About'],['photo','Photo'],['resume','Resume'],['projects','Projects'],['certs','Certs'],['links','Links'],['security','Security']];
+  modal(`<h3>Settings <button class="icon-btn" onclick="closeModal()"><i data-lucide="x"></i></button></h3>
+    <div class="modal-tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>
+    <div id="tabBody"></div>`);
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openSettings(b.dataset.tab));
+  const body=$('#tabBody');
+
+  if(tab==='about'){body.innerHTML=`
+    <div class="admin-note">Edit your About Me text below.</div>
+    <div class="field"><label>About Me</label><textarea id="sAbout" style="min-height:190px">${esc(state.about)}</textarea></div>
+    <button class="btn btn-primary" id="sAboutSave"><i data-lucide="save"></i> Save</button>`;
+    $('#sAboutSave').onclick=async()=>{state.about=$('#sAbout').value.trim();await save();renderAll();toast('About updated');};}
+
+  if(tab==='photo'){body.innerHTML=`
+    <div class="admin-note">Upload your profile photo. Drag to reposition, slider to zoom in crop view.</div>
+    <div id="photoZone">
+      <div class="drop-zone" id="photoDrop"><i data-lucide="camera"></i><br>Click or drag an image here (max 5MB)</div>
+    </div>`;
+    setupPhotoUpload();
+    if(state.photoId){blobUrl(state.photoId).then(u=>{if(u)$('#photoZone').insertAdjacentHTML('beforeend',
+      `<div style="display:flex;gap:12px;align-items:center;margin-top:14px">
+        <img src="${u}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center top">
+        <button class="btn btn-danger btn-sm" id="photoDel"><i data-lucide="trash-2"></i> Remove photo</button></div>`);
+      icons();setTimeout(()=>{const d=$('#photoDel');if(d)d.onclick=async()=>{await dbDel(state.photoId);state.photoId=null;await save();openSettings('photo');renderAll();toast('Photo removed');};},0);});}}
+
+  if(tab==='resume'){body.innerHTML=`
+    <div class="admin-note">Upload your resume PDF (max 10MB). Visitors can download it from the hero.</div>
+    <div id="resumeZone">
+      ${state.resumeId?`<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <i data-lucide="file-text" style="width:32px;height:32px;color:var(--accent3)"></i>
+        <b style="font-family:Poppins">Chandana_HS_Resume.pdf</b>
+        <a class="btn btn-ghost btn-sm" id="rView" target="_blank"><i data-lucide="eye"></i> View</a>
+        <button class="btn btn-danger btn-sm" id="rDel"><i data-lucide="trash-2"></i> Remove</button></div>`
+        :`<div class="empty-note" style="margin-bottom:14px">No resume uploaded yet.</div>`}
+      <div class="drop-zone" id="resumeDrop"><i data-lucide="file-up"></i><br>Click to select your resume PDF</div>
+    </div>`;
+    $('#resumeDrop').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='application/pdf';
+      i.onchange=async()=>{const f=i.files[0];if(!f)return;
+        if(f.type!=='application/pdf'){toast('PDF only',false);return;}
+        if(f.size>10*1024*1024){toast('Max 10MB',false);return;}
+        if(state.resumeId)await dbDel(state.resumeId);
+        state.resumeId=await storeBlob(f);await save();openSettings('resume');renderAll();toast('Resume uploaded');};i.click();};
+    if(state.resumeId){blobUrl(state.resumeId).then(u=>{$('#rView').href=u;});
+      $('#rDel').onclick=async()=>{await dbDel(state.resumeId);state.resumeId=null;await save();openSettings('resume');renderAll();toast('Resume removed');};}}
+
+  if(tab==='projects'){body.innerHTML=`
+    <div class="admin-note">Add, edit or remove projects.</div>
+    <button class="btn btn-primary" id="addProj"><i data-lucide="plus"></i> Add Project</button>
+    <div style="margin-top:14px;display:grid;gap:8px">${state.projects.map(p=>`
+      <div class="glass" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <b style="font-family:Poppins;font-size:.9rem">${esc(p.title)}</b>
+        <span style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" data-pe="${p.id}"><i data-lucide="pencil"></i></button>
+          <button class="btn btn-danger btn-sm" data-pd="${p.id}"><i data-lucide="trash-2"></i></button>
+        </span></div>`).join('')}</div>`;
+    $('#addProj').onclick=()=>showProjectEditor(null);
+    body.querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>showProjectEditor(b.dataset.pe));
+    body.querySelectorAll('[data-pd]').forEach(b=>b.onclick=async()=>{
+      if(!confirm('Delete?'))return;
+      const p=state.projects.find(x=>x.id===b.dataset.pd);if(p?.imgId)await dbDel(p.imgId);
+      state.projects=state.projects.filter(x=>x.id!==p.id);
+      await save();openSettings('projects');renderAll();toast('Deleted');});}
+
+  if(tab==='certs'){body.innerHTML=`
+    <div class="admin-note">Add, edit or remove certifications.</div>
+    <button class="btn btn-primary" id="addCert"><i data-lucide="plus"></i> Add Certification</button>
+    <div style="margin-top:14px;display:grid;gap:8px">${state.certs.map(c=>`
+      <div class="glass" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div><b style="font-family:Poppins;font-size:.9rem">${esc(c.title)}</b><br><span style="color:var(--muted);font-size:.78rem">${esc(c.org)}</span></div>
+        <span style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" data-ce="${c.id}"><i data-lucide="pencil"></i></button>
+          <button class="btn btn-danger btn-sm" data-cd="${c.id}"><i data-lucide="trash-2"></i></button>
+        </span></div>`).join('')}</div>`;
+    $('#addCert').onclick=()=>showCertEditor(null);
+    body.querySelectorAll('[data-ce]').forEach(b=>b.onclick=()=>showCertEditor(b.dataset.ce));
+    body.querySelectorAll('[data-cd]').forEach(b=>b.onclick=async()=>{
+      if(!confirm('Delete?'))return;
+      const c=state.certs.find(x=>x.id===b.dataset.cd);if(c?.fileId)await dbDel(c.fileId);
+      state.certs=state.certs.filter(x=>x.id!==c.id);
+      await save();openSettings('certs');renderAll();toast('Deleted');});}
+
+  if(tab==='links'){body.innerHTML=`
+    <div class="admin-note">Update contact info and social links.</div>
+    <div class="field"><label>Email</label><input id="sEmail" value="${esc(state.profile.email)}"></div>
+    <div class="field"><label>Phone</label><input id="sPhone" value="${esc(state.profile.phone)}"></div>
+    <div class="field"><label>GitHub URL</label><input id="sGh" value="${esc(state.profile.github)}"></div>
+    <div class="field"><label>LinkedIn URL</label><input id="sLi" value="${esc(state.profile.linkedin)}"></div>
+    <button class="btn btn-primary" id="sLinksSave"><i data-lucide="save"></i> Save</button>`;
+    $('#sLinksSave').onclick=async()=>{
+      const em=$('#sEmail').value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast('Invalid email',false);return;}
+      Object.assign(state.profile,{email:em,phone:$('#sPhone').value.trim(),github:$('#sGh').value.trim(),linkedin:$('#sLi').value.trim()});
+      await save();renderAll();toast('Links updated');};}
+
+  if(tab==='security'){body.innerHTML=`
+    <div class="admin-note">Change your admin password (stored as SHA-256 hash on this browser).</div>
+    <div class="field"><label>Current password</label><input type="password" id="pw0"></div>
+    <div class="field"><label>New password (min 6 chars)</label><input type="password" id="pw1"></div>
+    <div class="field"><label>Confirm new password</label><input type="password" id="pw2"></div>
+    <button class="btn btn-primary" id="pwSave"><i data-lucide="shield-check"></i> Update Password</button>
+    <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+    <button class="btn btn-ghost" id="logoutBtn"><i data-lucide="log-out"></i> Log Out</button>`;
+    $('#pwSave').onclick=async()=>{
+      const cur=await sha($('#pw0').value),stored=await dbGet(ADMIN_PASS_KEY)||await sha(DEFAULT_PASS);
+      if(cur!==stored){toast('Wrong current password',false);return;}
+      const n1=$('#pw1').value,n2=$('#pw2').value;
+      if(n1.length<6){toast('Min 6 characters',false);return;}
+      if(n1!==n2){toast('Passwords do not match',false);return;}
+      await dbSet(ADMIN_PASS_KEY,await sha(n1));toast('Password updated');};
+    $('#logoutBtn').onclick=()=>{authed=false;closeModal();renderAll();toast('Logged out');};}
+  icons();}
+
+/* --- photo upload & crop --- */
+function setupPhotoUpload(){
+  const drop=$('#photoDrop');
+  const pick=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';
+    i.onchange=()=>{const f=i.files[0];if(!f)return;
+      if(!f.type.startsWith('image/')){toast('Image files only',false);return;}
+      if(f.size>5*1024*1024){toast('Max 5MB',false);return;}
+      openCropStudio(f);};i.click();};
+  drop.onclick=pick;
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag');};
+  drop.ondragleave=()=>drop.classList.remove('drag');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');
+    const f=e.dataTransfer.files[0];
+    if(f&&f.type.startsWith('image/')&&f.size<=5*1024*1024)openCropStudio(f);};
+  lucide.createIcons();}
+
+function openCropStudio(file){
+  const url=URL.createObjectURL(file);
+  modal(`<h3>Crop &amp; Adjust <button class="icon-btn" onclick="closeModal()"><i data-lucide="x"></i></button></h3>
+    <div class="crop-box" id="cropBox"><img id="cropImg" src="${url}"><div class="crop-guide"></div></div>
+    <div class="crop-controls">
+      <i data-lucide="zoom-out" style="width:16px;height:16px;color:var(--muted)"></i>
+      <input type="range" id="zoomR" min="1" max="3" step="0.01" value="1">
+      <i data-lucide="zoom-in" style="width:16px;height:16px;color:var(--muted)"></i>
+    </div>
+    <p style="color:var(--muted);font-size:.78rem;margin-top:8px">Drag to reposition · circle = final crop area</p>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-primary" id="cropSave"><i data-lucide="check"></i> Save Photo</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button></div>`);
+  const img=$('#cropImg'),box=$('#cropBox');
+  let zoom=1,x=0,y=0,drag=null;
+  function draw(){img.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${zoom})`;}
+  function fit(){const bw=box.clientWidth,bh=box.clientHeight;
+    const s=Math.min(bw/img.naturalWidth,bh/img.naturalHeight)*1.05;
+    img.style.width=(img.naturalWidth*s*zoom)+'px';img.style.height='auto';draw();}
+  img.onload=fit;
+  $('#zoomR').oninput=e=>{zoom=+e.target.value;fit();};
+  const start=e=>{drag={x:e.clientX,y:e.clientY,ix:x,iy:y};e.preventDefault();};
+  const move=e=>{if(!drag)return;x=drag.ix+(e.clientX-drag.x);y=drag.iy+(e.clientY-drag.y);draw();};
+  const end=()=>drag=null;
+  box.addEventListener('mousedown',start);
+  window.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  box.addEventListener('touchstart',e=>start(e.touches[0]),{passive:false});
+  box.addEventListener('touchmove',e=>{move(e.touches[0]);e.preventDefault();},{passive:false});
+  box.addEventListener('touchend',end);
+  $('#cropSave').onclick=async()=>{
+    const size=700,bw=box.clientWidth,bh=box.clientHeight;
+    const s=Math.min(bw/img.naturalWidth,bh/img.naturalHeight)*1.05;
+    const drawW=img.naturalWidth*s*zoom,drawH=img.naturalHeight*s*zoom;
+    const c=document.createElement('canvas');c.width=size;c.height=size;
+    const ctx=c.getContext('2d');
+    const cx=size/2 - x*(size/bw),cy=size/2 - y*(size/bh);
+    ctx.drawImage(img,cx-drawW*(size/bw)/2,cy-drawH*(size/bh)/2,drawW*(size/bw),drawH*(size/bh));
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+    if(state.photoId)await dbDel(state.photoId);
+    state.photoId=await storeBlob(blob);
+    await save();URL.revokeObjectURL(url);closeModal();openSettings('photo');renderAll();toast('Photo saved');};
+  setTimeout(fit,50);}
+
+/* --- boot --- */
+$('#year').textContent=new Date().getFullYear();
+init();
+</script>
+</body>
+</html>
